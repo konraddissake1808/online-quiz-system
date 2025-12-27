@@ -25,7 +25,7 @@ $total_results = mysqli_fetch_assoc(mysqli_query($conn,
     
     <div class="container-fluid mt-4">
         <div class="row">
-            <div class="col-md-3">
+            <!--<div class="col-md-3">
                 <div class="card">
                     <div class="card-header bg-danger text-white">
                         <h5 class="mb-0">Admin Panel</h5>
@@ -45,7 +45,7 @@ $total_results = mysqli_fetch_assoc(mysqli_query($conn,
                         </a>
                     </div>
                 </div>
-            </div>
+            </div>-->
             
             <div class="col-md-9">
                 <h3>Admin Dashboard <small class="text-muted">System Overview</small></h3>

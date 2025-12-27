@@ -9,6 +9,14 @@ $isLoggedIn = isset($_SESSION['user_id']);
 $userType = $_SESSION['user_type'] ?? '';
 $fullName = $_SESSION['full_name'] ?? 'Guest';
 $username = $_SESSION['username'] ?? '';
+
+// Compute project root (e.g. /online-quiz-system) so links work from any page
+$scriptParts = explode('/', trim($_SERVER['SCRIPT_NAME'], '/'));
+if (!empty($scriptParts[0])) {
+    $root = '/' . $scriptParts[0];
+} else {
+    $root = '';
+} 
 ?>
 
 <!DOCTYPE html>
@@ -68,7 +76,7 @@ $username = $_SESSION['username'] ?? '';
             position: fixed;
             left: 0;
             top: 0;
-            z-index: 1000;
+            z-index: 0;
             padding-top: 56px;
             width: 250px;
             box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
@@ -138,7 +146,7 @@ $username = $_SESSION['username'] ?? '';
         
         .navbar {
             box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
-            z-index: 999;
+            z-index: 1;
         }
         
         .page-header {
@@ -185,9 +193,7 @@ $username = $_SESSION['username'] ?? '';
             
             // Update notifications count (example)
             function updateNotifications() {
-                fetch('get_notifications.php')
-                    .then(response => response.json())
-                    .then(data => {
+                fetch('<?php echo $root; ?>/get_notifications.php')
                         const badge = document.querySelector('.notification-count');
                         if (badge && data.count > 0) {
                             badge.textContent = data.count;
@@ -211,11 +217,11 @@ $username = $_SESSION['username'] ?? '';
             </button>
             
             <!-- Brand/Logo -->
-            <a class="navbar-brand ms-2" href="<?php echo $userType ? $userType . '/dashboard.php' : 'index.php'; ?>">
+            <a class="navbar-brand ms-2" href="<?php echo $userType ? $root . '/' . $userType . '/dashboard.php' : $root . '/index.php'; ?>">
                 <i class="bi bi-mortarboard-fill text-primary"></i>
                 <span class="d-none d-md-inline">Online Exam System</span>
                 <span class="d-md-none">OES</span>
-            </a>
+            </a> 
             
             <!-- Mobile Navigation Toggle -->
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -276,30 +282,30 @@ $username = $_SESSION['username'] ?? '';
                                 </a></li>
                                 <li><hr class="dropdown-divider"></li>
                                 <?php if ($userType == 'teacher'): ?>
-                                    <li><a class="dropdown-item" href="../teacher/dashboard.php">
+                                    <li><a class="dropdown-item" href="<?php echo $root . '/teacher/dashboard.php'; ?>">
                                         <i class="bi bi-speedometer2"></i> Teacher Dashboard
                                     </a></li>
                                 <?php elseif ($userType == 'admin'): ?>
-                                    <li><a class="dropdown-item" href="../admin/dashboard.php">
+                                    <li><a class="dropdown-item" href="<?php echo $root . '/admin/dashboard.php'; ?>">
                                         <i class="bi bi-speedometer2"></i> Admin Dashboard
                                     </a></li>
                                 <?php else: ?>
-                                    <li><a class="dropdown-item" href="../student/dashboard.php">
+                                    <li><a class="dropdown-item" href="<?php echo $root . '/student/dashboard.php'; ?>">
                                         <i class="bi bi-speedometer2"></i> Student Dashboard
                                     </a></li>
-                                <?php endif; ?>
+                                <?php endif; ?> 
                                 <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item text-danger" href="../logout.php">
+                                <li><a class="dropdown-item text-danger" href="<?php echo $root . '/logout.php'; ?>">
                                     <i class="bi bi-box-arrow-right"></i> Logout
                                 </a></li>
                             <?php else: ?>
-                                <li><a class="dropdown-item" href="../index.php">
+                                <li><a class="dropdown-item" href="<?php echo $root . '/index.php'; ?>">
                                     <i class="bi bi-box-arrow-in-right"></i> Login
                                 </a></li>
-                                <li><a class="dropdown-item" href="../register.php">
+                                <li><a class="dropdown-item" href="<?php echo $root . '/register.php'; ?>">
                                     <i class="bi bi-person-plus"></i> Register
                                 </a></li>
-                            <?php endif; ?>
+                            <?php endif; ?> 
                         </ul>
                     </li>
                 </ul>
@@ -310,8 +316,8 @@ $username = $_SESSION['username'] ?? '';
     <!-- Sidebar -->
     <?php if ($isLoggedIn): ?>
     <div class="sidebar">
-        <div class="px-3 py-4">
-            <!-- User Info in Sidebar -->
+        <div class="px-3 py-4 mt-4">
+            <!-- User Info in Sidebar 
             <div class="d-flex align-items-center mb-4">
                 <div class="user-avatar me-3">
                     <?php echo strtoupper(substr($fullName, 0, 1)); ?>
@@ -320,122 +326,156 @@ $username = $_SESSION['username'] ?? '';
                     <div class="text-white fw-bold"><?php echo $fullName; ?></div>
                     <small class="text-white-50"><?php echo ucfirst($userType); ?></small>
                 </div>
-            </div>
+            </div>-->
             
             <!-- Navigation Links -->
             <ul class="nav flex-column">
-                <!-- Common Links for All Users -->
+                <!-- Common Links for All Users 
                 <li class="nav-item">
                     <a class="nav-link <?php echo (basename($_SERVER['PHP_SELF']) == 'dashboard.php') ? 'active' : ''; ?>" 
-                       href="<?php echo $userType; ?>/dashboard.php">
+                       href="<?php echo $root . '/' . $userType . '/dashboard.php'; ?>">
                         <i class="bi bi-speedometer2"></i> Dashboard
                     </a>
                 </li>
                 
-                <li class="sidebar-heading">Main Menu</li>
+                <li class="sidebar-heading">Main Menu</li>--> 
                 
                 <?php if ($userType == 'admin'): ?>
+                    <li class="nav-item">
+                    <a class="nav-link <?php echo (basename($_SERVER['PHP_SELF']) == 'dashboard.php') ? 'active' : ''; ?>" 
+                       href="<?php echo $root . '/' . $userType . '/dashboard.php'; ?>">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                    </li> 
+                    
+                    <li class="sidebar-heading">Main Menu</li>
                     <!-- Admin Navigation -->
                     <li class="nav-item">
-                        <a class="nav-link" href="../admin/manage_users.php">
+                        <a class="nav-link" href="<?php echo $root . '/admin/manage_users.php'; ?>">
                             <i class="bi bi-people"></i> Manage Users
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="../admin/manage_exams.php">
+                        <a class="nav-link" href="<?php echo $root . '/admin/manage_exams.php'; ?>">
                             <i class="bi bi-file-text"></i> All Exams
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="../admin/system_logs.php">
-                            <i class="bi bi-clipboard-data"></i> System Logs
+                        <a class="nav-link" href="<?php echo $root . '/admin/courses.php'; ?>">
+                            <i class="bi bi-mortarboard"></i> Courses
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="../admin/reports.php">
-                            <i class="bi bi-bar-chart"></i> Reports
-                        </a>
-                    </li>
-                    
-                <?php elseif ($userType == 'teacher'): ?>
-                    <!-- Teacher Navigation -->
-                    <li class="nav-item">
-                        <a class="nav-link" href="../teacher/pools.php">
+                        <a class="nav-link" href="<?php echo $root . '/admin/pool.php'; ?>">
                             <i class="bi bi-collection"></i> Question Pools
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="../teacher/questions.php">
+                        <a class="nav-link" href="<?php echo $root . '/admin/system_logs.php'; ?>">
+                            <i class="bi bi-clipboard-data"></i> System Logs
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?php echo $root . '/admin/reports.php'; ?>">
+                            <i class="bi bi-bar-chart"></i> Reports
+                        </a>
+                    </li> 
+                    
+                <?php elseif ($userType == 'teacher'): ?>
+                    <li class="nav-item">
+                    <a class="nav-link <?php echo (basename($_SERVER['PHP_SELF']) == 'dashboard.php') ? 'active' : ''; ?>" 
+                       href="<?php echo $root . '/' . $userType . '/dashboard.php'; ?>">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                    </li> 
+                    
+                    <li class="sidebar-heading">Main Menu</li>
+                    <!-- Teacher Navigation -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?php echo $root . '/teacher/pools.php'; ?>">
+                            <i class="bi bi-collection"></i> Question Pools
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?php echo $root . '/teacher/questions.php'; ?>">
                             <i class="bi bi-question-circle"></i> Questions
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="../teacher/exams.php">
+                        <a class="nav-link" href="<?php echo $root . '/teacher/exams.php'; ?>">
                             <i class="bi bi-file-earmark-plus"></i> Create Exam
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="../teacher/results.php">
+                        <a class="nav-link" href="<?php echo $root . '/teacher/results.php'; ?>">
                             <i class="bi bi-clipboard-check"></i> View Results
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="../teacher/enrollments.php">
+                        <a class="nav-link" href="<?php echo $root . '/teacher/enrollments.php'; ?>">
                             <i class="bi bi-person-check"></i> Enrollments
                         </a>
-                    </li>
+                    </li> 
                     
                 <?php elseif ($userType == 'student'): ?>
+                    <li class="nav-item">
+                    <a class="nav-link <?php echo (basename($_SERVER['PHP_SELF']) == 'dashboard.php') ? 'active' : ''; ?>" 
+                       href="<?php echo $root . '/' . $userType . '/dashboard.php'; ?>">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                    </li> 
+                    
+                    <li class="sidebar-heading">Main Menu</li>
                     <!-- Student Navigation -->
                     <li class="nav-item">
-                        <a class="nav-link" href="../student/exams.php">
+                        <a class="nav-link" href="<?php echo $root . '/student/exams.php'; ?>">
                             <i class="bi bi-list-task"></i> Available Exams
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="../student/active_exams.php">
+                        <a class="nav-link" href="<?php echo $root . '/student/active_exams.php'; ?>">
                             <i class="bi bi-clock"></i> Active Exams
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="../student/results.php">
+                        <a class="nav-link" href="<?php echo $root . '/student/results.php'; ?>">
                             <i class="bi bi-card-checklist"></i> My Results
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="../student/upcoming.php">
+                        <a class="nav-link" href="<?php echo $root . '/student/upcoming.php'; ?>">
                             <i class="bi bi-calendar-event"></i> Upcoming
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="../student/leaderboard.php">
+                        <a class="nav-link" href="<?php echo $root . '/student/leaderboard.php'; ?>">
                             <i class="bi bi-trophy"></i> Leaderboard
                         </a>
-                    </li>
+                    </li> 
                 <?php endif; ?>
                 
                 <!-- Common Links for All Logged-in Users -->
                 <li class="sidebar-heading">Account</li>
                 <li class="nav-item">
-                    <a class="nav-link" href="profile.php">
+                    <a class="nav-link" href="<?php echo $root . '/profile.php'; ?>">
                         <i class="bi bi-person"></i> My Profile
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="settings.php">
+                    <a class="nav-link" href="<?php echo $root . '/settings.php'; ?>">
                         <i class="bi bi-gear"></i> Settings
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="help.php">
+                    <a class="nav-link" href="<?php echo $root . '/help.php'; ?>">
                         <i class="bi bi-question-circle"></i> Help & Support
                     </a>
-                </li>
+                </li> 
                 <li class="nav-item">
-                    <a class="nav-link text-warning" href="../logout.php">
+                    <a class="nav-link text-warning" href="<?php echo $root . '/logout.php'; ?>">
                         <i class="bi bi-box-arrow-right"></i> Logout
                     </a>
-                </li>
+                </li> 
             </ul>
             
             <!-- System Status -->
@@ -513,7 +553,7 @@ $username = $_SESSION['username'] ?? '';
                                     <i class="bi bi-arrow-clockwise"></i> Refresh
                                 </button>
                                 <?php if ($userType == 'teacher' && $page == 'exams.php'): ?>
-                                    <a href="../teacher/exams.php?action=create" class="btn btn-sm btn-success">
+                                    <a href="<?php echo $root . '/teacher/exams.php?action=create'; ?>" class="btn btn-sm btn-success">
                                         <i class="bi bi-plus-circle"></i> New Exam
                                     </a>
                                 <?php endif; ?>

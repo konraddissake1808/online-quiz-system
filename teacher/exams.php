@@ -56,7 +56,6 @@ $pools = mysqli_query($conn,
     
     <div class="container-fluid mt-4">
         <div class="row">
-            <?php include 'sidebar.php'; ?>
             
             <div class="col-md-9">
                 <h3>Create New Exam</h3>
